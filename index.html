@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zi himself</title>
+  <meta name="description" content="Designer and developer. I make software, from games to intelligence tools.">
+  <meta name="theme-color" content="#606c38">
+  <link rel="icon" type="image/png" href="zi-pfp.png">
+  <link rel="apple-touch-icon" href="zi-pfp.png">
+  <link rel="preload" as="image" href="zi-pfp.png">
+  <meta property="og:title" content="Zi">
+  <meta property="og:description" content="Designer and developer. I make software, from games to intelligence tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aix-32.github.io/Zi/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Zi">
+  <meta name="twitter:description" content="Designer and developer. I make software, from games to intelligence tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Ki';
+      src: url('assets/Ki-Light.otf') format('opentype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Ki';
+      src: url('assets/Ki-LightItalic.otf') format('opentype');
+      font-weight: 300;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f2f2f0;
+      --ink: #111111;
+      --olive: #606c38;
+      --muted: #6b6b64;
+      --ui: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --display: 'Ki', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --wipe-ease: cubic-bezier(0.77, 0, 0.18, 1);
+      --sq: clamp(210px, 38vmin, 430px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: var(--ui);
+      color: var(--ink);
+      background: var(--bg);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      box-shadow: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: grid;
+      grid-template-columns: auto auto auto;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(32px, 6vw, 110px);
+      padding: 32px;
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .zi {
+      position: relative;
+      font-family: var(--display);
+      font-weight: 300;
+      font-style: normal;
+      font-size: clamp(96px, 19vmin, 220px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      margin: 0;
+      cursor: pointer;
+    }
+    .zi:focus-visible { outline: 1px solid var(--ink); outline-offset: 8px; }
+    .zi::after {
+      content: "ZI";
+      position: absolute;
+      inset: 0;
+      color: var(--olive);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.75s var(--wipe-ease);
+      pointer-events: none;
+    }
+    .zi:hover::after { clip-path: inset(0 0 0 0); }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .square {
+      position: relative;
+      width: var(--sq);
+      height: var(--sq);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--bg);
+      box-shadow: none;
+    }
+    .square.work { background: var(--olive); }
+    .square.about { background: var(--ink); }
+    .square:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 6px;
+    }
+    .square .label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      transition: transform 0.4s var(--ease);
+    }
+    .square .arrow {
+      width: 64px;
+      height: 12px;
+      display: block;
+      flex: 0 0 auto;
+      opacity: 0.85;
+      transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+    }
+    .square .arrow line,
+    .square .arrow polyline {
+      stroke: currentColor;
+      stroke-width: 1;
+      fill: none;
+      vector-effect: non-scaling-stroke;
+    }
+    .square:hover .arrow { transform: translateX(6px); opacity: 1; }
+    .square:hover .label { transform: translateX(-3px); }
+    .square.about:hover .arrow { transform: translateX(-6px); }
+    .square.about:hover .label { transform: translateX(3px); }
+
+    .wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--wipe-bg, var(--olive));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      contain: strict;
+      transform: translate3d(-101%, 0, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+    .wipe.intro { transform: translate3d(0, 0, 0); }
+    .wipe.run { animation: sweep 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+    .wipe.intro-out { animation: introOut 1.35s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+
+    @keyframes sweep {
+      0%   { transform: translate3d(-101%, 0, 0); }
+      45%  { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(101%, 0, 0); }
+    }
+    @keyframes introOut {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-101%, 0, 0); }
+    }
+
+    .swarm {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      overflow: hidden;
+      contain: strict;
+      pointer-events: none;
+    }
+    .swarm i {
+      position: absolute;
+      inset: 0;
+      display: block;
+      transform: translate3d(-101%, 0, 0);
+      will-change: transform;
+      animation: sweep 0.8s var(--wipe-ease) forwards;
+    }
+
+    .wipe-line {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: var(--ink);
+      pointer-events: none;
+    }
+    .wipe.intro .wipe-line,
+    .wipe.intro-out .wipe-line { display: none; }
+    .wipe-logo {
+      display: block;
+      width: min(64vmin, 540px);
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.55s var(--ease);
+    }
+    .wipe.intro-out .wipe-logo {
+      opacity: 0;
+      transform: scale(1.1);
+    }
+    .wipe.no-logo .wipe-logo { display: none; }
+
+    .panel {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(22px, 4vw, 56px);
+      overflow: hidden;
+      visibility: hidden;
+      opacity: 0;
+    }
+    .panel.show { visibility: visible; opacity: 1; }
+    .panel.work-panel { background: var(--olive); color: var(--bg); }
+    .panel.about-panel { background: var(--ink); color: var(--bg); }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .panel-head .mark { opacity: 0.7; }
+    .close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--bg);
+      padding: 4px 0;
+      transition: opacity 0.3s ease;
+    }
+    .close-btn:hover { opacity: 0.65; }
+    .close-btn:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: 5px;
+    }
+    .close-btn .x {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+    .close-btn .x::before,
+    .close-btn .x::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+    }
+    .close-btn .x::before { transform: rotate(45deg); }
+    .close-btn .x::after { transform: rotate(-45deg); }
+
+    .panel-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      justify-content: safe center;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 40px 0 24px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .panel-body .kicker {
+      margin: 0 0 clamp(18px, 3vh, 34px);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .about-text {
+      margin: 0 0 clamp(16px, 3vh, 28px);
+      max-width: 880px;
+      font-family: var(--display);
+      font-weight: 300;
+      font-size: clamp(18px, 2vw, 28px);
+      line-height: 1.25;
+    }
+    .about-panel .panel-body .kicker { margin-bottom: clamp(12px, 2vh, 22px); }
+    .about-panel .entry { padding: clamp(9px, 1.5vh, 16px) 0; }
+    .about-panel .entry .name { font-size: clamp(28px, 4.4vw, 62px); }
+
+    .entry {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(14px, 2vw, 32px);
+      padding: clamp(12px, 2vh, 22px) 0;
+      border-bottom: 1px solid rgba(242, 242, 240, 0.22);
+      transition: transform 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+    .entry:last-child { border-bottom: 0; }
+    .entry .idx {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      opacity: 0.55;
+      flex: 0 0 auto;
+    }
+    .entry .name {
+      font-family: var(--display);
+      font-weight: 300;
+      font-size: clamp(34px, 6.4vw, 88px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .entry .go {
+      margin-left: auto;
+      font-family: var(--ui);
+      font-size: 20px;
+      opacity: 0.4;
+      transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+    }
+    .entry:hover { transform: translateX(12px); border-color: rgba(242, 242, 240, 0.5); }
+    .entry:hover .go { transform: translateX(6px); opacity: 1; }
+    .entry:focus-visible { outline: 1px solid rgba(242, 242, 240, 0.8); outline-offset: 6px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      transition-delay: calc(0.1s + var(--i, 0) * 0.09s);
+    }
+    .panel.show .reveal { opacity: 1; transform: translateY(0); }
+
+    .zi, .subtitle, .square { opacity: 0; }
+    .ready .zi { animation: riseIn 1s var(--ease) 0.25s both; }
+    .ready .subtitle { animation: riseIn 0.9s var(--ease) 0.6s both; }
+    .ready .square { opacity: 1; }
+    .ready .square.work,
+    .ready .square.about { animation-duration: 1s; animation-delay: 0.1s; animation-fill-mode: backwards; animation-timing-function: var(--ease); }
+    .ready .square.work { animation-name: fromLeft; }
+    .ready .square.about { animation-name: fromRight; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fromLeft {
+      from { opacity: 0; transform: translateX(-46px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fromRight {
+      from { opacity: 0; transform: translateX(46px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 860px) {
+      .stage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "center center"
+          "work about";
+        align-content: center;
+        gap: 30px 18px;
+        padding: 24px;
+      }
+      .center { grid-area: center; }
+      .square.work { grid-area: work; }
+      .square.about { grid-area: about; }
+      .square {
+        width: min(44vw, 290px);
+        height: min(44vw, 290px);
+        justify-self: center;
+      }
+      .square .arrow { width: 48px; }
+      .zi { font-size: clamp(90px, 26vmin, 170px); }
+      .subtitle { margin-top: 20px; font-size: 9px; }
+      .panel-body { padding: 20px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+      .zi, .subtitle, .square, .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <button class="square work" id="workBtn" aria-label="Open work">
+      <span class="label">Work</span>
+      <svg class="arrow" viewBox="0 0 72 12" aria-hidden="true" focusable="false">
+        <line x1="0" y1="6" x2="66" y2="6" />
+        <polyline points="62,2 68,6 62,10" />
+      </svg>
+    </button>
+
+    <div class="center">
+      <h1 class="zi" role="button" tabindex="0" aria-label="Zi, play color sweep">ZI</h1>
+      <p class="subtitle">Designer &amp; Developer</p>
+    </div>
+
+    <button class="square about" id="aboutBtn" aria-label="Open about">
+      <svg class="arrow" viewBox="0 0 72 12" aria-hidden="true" focusable="false">
+        <line x1="72" y1="6" x2="6" y2="6" />
+        <polyline points="10,2 4,6 10,10" />
+      </svg>
+      <span class="label">About</span>
+    </button>
+  </main>
+
+  <section class="panel work-panel" id="workPanel" aria-hidden="true" aria-label="Work">
+    <header class="panel-head">
+      <span class="mark reveal" style="--i:0">ZI / Work</span>
+      <button class="close-btn" data-close aria-label="Close work">
+        <span>Close</span><span class="x" aria-hidden="true"></span>
+      </button>
+    </header>
+    <div class="panel-body">
+      <p class="kicker reveal" style="--i:1">Selected projects</p>
+      <a class="entry reveal" style="--i:2" href="https://aix-32.github.io/WV27/" target="_blank" rel="noopener noreferrer">
+        <span class="idx">01</span><span class="name">WV27</span><span class="go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="entry reveal" style="--i:3" href="https://aix-32.github.io/nuclearism/" target="_blank" rel="noopener noreferrer">
+        <span class="idx">02</span><span class="name">Nuclearism</span><span class="go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="entry reveal" style="--i:4" href="https://aix-32.github.io/runnnotgun/" target="_blank" rel="noopener noreferrer">
+        <span class="idx">03</span><span class="name">Runnnotgun</span><span class="go" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel about-panel" id="aboutPanel" aria-hidden="true" aria-label="About">
+    <header class="panel-head">
+      <span class="mark reveal" style="--i:0">ZI / About</span>
+      <button class="close-btn" data-close aria-label="Close about">
+        <span>Close</span><span class="x" aria-hidden="true"></span>
+      </button>
+    </header>
+    <div class="panel-body">
+      <p class="kicker reveal" style="--i:1">About</p>
+      <p class="about-text reveal" style="--i:2">I make software, from games to intelligence tools. I like building interfaces that are unusual but still easy to use. I think UI needs some friction. Without it you don't notice it, but it should never be annoying.</p>
+      <p class="kicker reveal" style="--i:3">Elsewhere</p>
+      <a class="entry reveal" style="--i:4" href="mailto:work.aix32@gmail.com">
+        <span class="idx">01</span><span class="name">Email</span><span class="go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="entry reveal" style="--i:5" href="https://github.com/aix-32" target="_blank" rel="noopener noreferrer">
+        <span class="idx">02</span><span class="name">GitHub</span><span class="go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="entry reveal" style="--i:6" href="https://discord.gg/jX4Nm9Hq8P" target="_blank" rel="noopener noreferrer">
+        <span class="idx">03</span><span class="name">Discord</span><span class="go" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="entry reveal" style="--i:7" href="https://www.instagram.com/a_i_x32/" target="_blank" rel="noopener noreferrer">
+        <span class="idx">04</span><span class="name">Instagram</span><span class="go" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="wipe intro" id="wipe" aria-hidden="true">
+    <img class="wipe-logo" src="zi-pfp.png" alt="">
+    <span class="wipe-line"></span>
+  </div>
+
+  <script>
+    (function () {
+      var wipe = document.getElementById('wipe');
+      var body = document.body;
+      var workPanel = document.getElementById('workPanel');
+      var aboutPanel = document.getElementById('aboutPanel');
+      var workBtn = document.getElementById('workBtn');
+      var aboutBtn = document.getElementById('aboutBtn');
+      var SWEEP_MS = 800;
+      var SWEEP_MID = 360;
+      var OLIVE = '#606c38';
+      var INK = '#111111';
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var current = null;
+      var busy = false;
+
+      function panelFor(name) { return name === 'work' ? workPanel : aboutPanel; }
+
+      function sweep(color, withLogo, swap, done) {
+        wipe.style.setProperty('--wipe-bg', color);
+        wipe.classList.toggle('no-logo', !withLogo);
+        if (reducedMotion) {
+          body.classList.add('ready');
+          swap();
+          if (done) done();
+          return;
+        }
+        wipe.classList.remove('run', 'intro', 'intro-out');
+        void wipe.offsetWidth;
+        wipe.classList.add('run');
+        window.setTimeout(function () {
+          body.classList.add('ready');
+          swap();
+        }, SWEEP_MID);
+        window.setTimeout(function () {
+          wipe.classList.remove('run');
+          if (done) done();
+        }, SWEEP_MS);
+      }
+
+      function open(name) {
+        if (busy || current) return;
+        busy = true;
+        var panel = panelFor(name);
+        var color = name === 'work' ? OLIVE : INK;
+
+        sweep(color, name === 'work', function () {
+          panel.classList.add('show');
+          panel.setAttribute('aria-hidden', 'false');
+          current = name;
+          var closeBtn = panel.querySelector('[data-close]');
+          if (closeBtn) closeBtn.focus({ preventScroll: true });
+        }, function () {
+          busy = false;
+        });
+      }
+
+      function close() {
+        if (busy || !current) return;
+        busy = true;
+        var was = current;
+        var panel = panelFor(was);
+        var color = was === 'work' ? OLIVE : INK;
+
+        sweep(color, was === 'work', function () {
+          panel.classList.remove('show');
+          panel.setAttribute('aria-hidden', 'true');
+          current = null;
+          (was === 'work' ? workBtn : aboutBtn).focus({ preventScroll: true });
+        }, function () {
+          busy = false;
+        });
+      }
+
+      workBtn.addEventListener('click', function () { open('work'); });
+      aboutBtn.addEventListener('click', function () { open('about'); });
+
+      document.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', close);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && current) close();
+      });
+
+      var zi = document.querySelector('.zi');
+      var COLORS = [OLIVE, INK, '#f2f2f0'];
+      function playSwarm() {
+        if (reducedMotion) return;
+        var old = document.querySelector('.swarm');
+        if (old) old.remove();
+        var wrap = document.createElement('div');
+        wrap.className = 'swarm';
+        wrap.setAttribute('aria-hidden', 'true');
+        var count = 12;
+        for (var i = 0; i < count; i++) {
+          var layer = document.createElement('i');
+          layer.style.background = COLORS[i % COLORS.length];
+          layer.style.animationDelay = (i * 0.085) + 's';
+          layer.style.animationDuration = (0.8 + (i % 3) * 0.08) + 's';
+          wrap.appendChild(layer);
+        }
+        document.body.appendChild(wrap);
+        window.setTimeout(function () { if (wrap.parentNode) wrap.remove(); }, 2400);
+      }
+      zi.addEventListener('click', playSwarm);
+      zi.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playSwarm(); }
+      });
+
+      wipe.addEventListener('animationend', function (e) {
+        if (e.animationName === 'introOut') {
+          wipe.classList.remove('intro', 'intro-out');
+          body.classList.add('ready');
+        }
+      });
+
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (reducedMotion) {
+            wipe.classList.remove('intro');
+            wipe.classList.add('no-logo');
+            body.classList.add('ready');
+            return;
+          }
+          wipe.classList.add('intro-out');
+        }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>
