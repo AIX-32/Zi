@@ -218,17 +218,6 @@
       animation: sweep 0.8s var(--wipe-ease) forwards;
     }
 
-    .wipe-line {
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 2px;
-      height: 100%;
-      background: var(--ink);
-      pointer-events: none;
-    }
-    .wipe.intro .wipe-line,
-    .wipe.intro-out .wipe-line { display: none; }
     .wipe-logo {
       display: block;
       width: min(64vmin, 540px);
@@ -509,7 +498,6 @@
 
   <div class="wipe intro" id="wipe" aria-hidden="true">
     <img class="wipe-logo" src="zi-pfp.png" alt="">
-    <span class="wipe-line"></span>
   </div>
 
   <script>
